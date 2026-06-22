@@ -1,0 +1,15 @@
+defaults:
+  - fab
+  - _self_
+
+training:
+  max_iter: 7800
+
+  train_mode:
+    replay_buffer: null
+
+evaluation:
+  eval_every: 1300
+  eval_samples: 1_000_000
+
+  NLL_every: 650

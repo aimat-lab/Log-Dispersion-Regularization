@@ -1,0 +1,11 @@
+defaults:
+  - layers: random_8
+  - _self_
+
+architecture_name: "coupling"
+
+hidden: [256,256,256,256,256]
+use_silu_activation: False # Instead of relu
+add_skip_connection: False
+
+torsion_shifts: True

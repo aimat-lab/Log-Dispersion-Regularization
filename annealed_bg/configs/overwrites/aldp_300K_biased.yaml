@@ -1,0 +1,6 @@
+# @package _global_
+system:
+  train_data:
+    "300.0": "./data/aldp/300K_biased_train.npy"
+  val_data:
+    "300.0": "./data/aldp/300K_biased_val.npy"

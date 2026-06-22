@@ -1,0 +1,6 @@
+architecture_name: "tarflow"
+
+num_blocks: 4
+layers_per_block: 4
+channels: 256
+patch_size: 3

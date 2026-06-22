@@ -1,0 +1,9 @@
+defaults:
+  - architecture: coupling
+  - _self_
+
+coordinate_representation: "IC"
+transform_type: "spline"
+spline_num_bins: 8
+
+min_energy_structure_path: ???

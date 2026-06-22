@@ -1,0 +1,6 @@
+# @package _global_
+
+# Note: This config can be used to avoid potential OOM errors.
+
+evaluation:
+  big_eval_samples: 1_000_000

@@ -1,0 +1,51 @@
+defaults:
+  - default
+  - training/lr_scheduler: cosine_onecycle
+  - _self_
+
+training:
+  lr: 1.e-5
+  batch_size: 1024
+
+  weight_decay: 1.e-5
+
+  training_mode:
+    mode_name: "energy_supervision"
+
+    fixed_mean_f: null
+    detach_mean: False
+    use_median: False
+    mean_f_EMA_beta: null
+
+    fraction_on_policy: 0.0
+
+    loss_weight_energy_supervision: 0.5
+    loss_weight_energy_supervision_scheduler: null
+    loss_weight_energy_supervision_scheduler_T_max: null
+    energy_supervision_loss_type: "LV"
+
+    use_fwd_KL_path: False
+    loss_weight_fwd_KL_p: 0.5
+    p_data_source: "p_hat" # Can also be "IS_resampled" if p_hat is biased or "path", in which case one can specify a dataset path in "p_data_source_dataset_path".
+    p_data_source_dataset_path: null
+    train_fraction_from_p_hat: 0.5 # Only relevant if p_data_source=="IS_resampled" or "path".
+    p_hat_energy_supervision_rel_weight: 1.0
+
+    # These only apply for p_data_source=="IS_resampled":
+    IS_NO_samples: 1_000_000
+    IS_resample_to: 5_000_000
+    IS_clip_top_k_weights_fraction: 1.e-4
+    p_energy_supervision_rel_weight: 1.0
+    repeat_IS_N_times: 1
+
+    # LV options:
+    huber_delta: null
+    huber_estimate_delta_percentile: null
+    p: 1
+    LV_onesided: False
+    LV_normalization: null
+
+    # Validation options:
+    validation_every: 5_000
+    IS_validation_NO_samples: ${training.training_mode.IS_NO_samples}
+    IS_validation_resample_to: 1_000_000

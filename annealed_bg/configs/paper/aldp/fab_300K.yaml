@@ -1,0 +1,10 @@
+defaults:
+  - system: aldp
+  - fab
+  - _self_
+
+main_temp: 300.0
+
+training:
+  lr: 1.e-4
+  batch_size: 1024

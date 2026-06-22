@@ -1,0 +1,28 @@
+defaults:
+  - default_molecular_system
+  - energy_reg
+  - train_samples_1e6 # Since our dataset contains more samples
+  - _self_
+
+name: "aldp"
+
+system_specifics:
+  tica_path_and_selection: ["./input_files/aldp/tica.pkl", null]
+  tica_vmax: 12.5
+
+  hydrogen_bond_length_constraints: False
+
+test_data:
+  "300.0": "./data/aldp/300K_test.npy"
+  "1200.0": "./data/aldp/1200K_val.npy"
+val_data:
+  "300.0": "./data/aldp/300K_val.npy"
+train_data:
+  "300.0": "./data/aldp/300K_train_large.npy"
+
+marginals_2D:
+  "TORSIONS":
+    - [4,11] # phi and psi
+marginals_2D_vmax: 11.0
+
+default_checkpoint_paths: null

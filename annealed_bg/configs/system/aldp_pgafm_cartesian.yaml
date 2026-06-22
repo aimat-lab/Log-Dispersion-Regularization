@@ -1,0 +1,37 @@
+# @package _global_
+
+defaults:
+  - aldp_pgafm@system
+  - override /flow/architecture: tarflow
+
+training:
+  standardize_input: True
+  optimizer: "adamw"
+  betas: [0.9,0.95]
+  weight_decay: 4.e-4
+
+system:
+  name: "aldp_pgafm"
+
+  system_specifics:
+    cartesian: True
+
+    rotation_augmentation: True
+    COM_augmentation: True
+    COM_augmentation_target_adjustment_use_flow_sigma: False
+    COM_augmentation_use_chi3: False
+    COM_augmentation_sqrt: True
+
+    eval_COM_augmented_NLL: True
+
+  eval_IS_clipping_fraction: 0.002
+  ESS_discard_instead_of_clipping: True
+  ESS_report_additional: [[0.0001,False],[null,False]]
+
+flow:
+  transform_type: "rnvp"
+  coordinate_representation: "cart"
+
+evaluation:
+  eval_samples: 100_000
+  big_eval_samples: 1_000_000 # Fewer samples compared to exps. in internal coordinates!

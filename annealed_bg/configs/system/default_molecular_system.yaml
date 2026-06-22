@@ -1,0 +1,38 @@
+name: ???
+
+system_specifics:
+  system_type: "molecular"
+
+  tica_path_and_selection: null
+  tica_vmax: null
+
+  cartesian: False
+
+  rotation_augmentation: False
+  COM_augmentation: False
+  COM_augmentation_target_adjustment_use_flow_sigma: False
+  COM_augmentation_use_chi3: False
+  COM_augmentation_sqrt: False
+
+  eval_COM_augmented_NLL: False
+
+  constrain_chirality: True
+  constrain_permutations: True
+  additional_torsions_constrained_left: null
+  additional_torsions_constrained_right: null
+
+  hydrogen_bond_length_constraints: True
+
+train_data: ???
+test_data: ???
+val_data: {}
+max_NO_val_samples: 300_000
+
+marginals_2D: {}
+marginals_2D_vmax: null
+
+eval_IS_clipping_fraction: 1.e-4
+ESS_discard_instead_of_clipping: False
+ESS_report_additional: null
+
+default_checkpoint_paths: null
