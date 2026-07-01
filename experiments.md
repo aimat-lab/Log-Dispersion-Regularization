@@ -92,6 +92,67 @@ The specified hyperparameters were obtained from a hyperparameter sweep as descr
         python train.py -cn energy_supervision.yaml +system=hexa main_temp=300.0 training.lr=0.001 training.train_dataset_max_samples=5_000_000 training.training_mode.loss_weight_energy_supervision=1.0 training.training_mode.loss_weight_fwd_KL_p=1.1 training.training_mode.loss_weight_energy_supervision_scheduler=cosine training.training_mode.loss_weight_energy_supervision_scheduler_T_max=20_000 training.batch_size=2048
         ```
 
+#### 2D GMM
+
+The GMM experiments on unbiased data, including the comparison with the path-gradient forward KL, have been performed in a separate
+codebase (https://github.com/henrik-schopmans/unified-path-gradients), adapted from the Vaitl et al. codebase.
+To run the experiments, the unified-path-gradients package should be installed inside the LDR environment of our main codebase.
+Then, the experiments from the paper can be reproduced:
+
+- $500$ training samples
+    - forward KL
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ML --lr 1.e-8 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 50 --nsamples 500 --steps 10000
+        ```
+    - forward KL (path)
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator fastPathPQ --lr 0.000001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 50 --nsamples 500 --steps 10000
+        ```
+    - forward KL + LDR-L2
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.0001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 50 --nsamples 500 --steps 10000 --es-use-abs False --es-fwd-kl-weight 0.3 --es-detach-mean False
+        ```
+    - forward KL + LDR-L1
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.00032 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 50 --nsamples 500 --steps 10000 --es-use-abs True --es-fwd-kl-weight 0.3 --es-detach-mean False
+        ```
+
+- $1000$ training samples
+    - forward KL
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ML --lr 0.000001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 100 --nsamples 1000 --steps 10000
+        ```
+    - forward KL (path)
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator fastPathPQ --lr 0.00001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 100 --nsamples 1000 --steps 10000 
+        ```
+    - forward KL + LDR-L2
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.0001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 100 --nsamples 1000 --steps 10000 --es-use-abs False --es-fwd-kl-weight 0.3 --es-detach-mean False
+        ```
+    - forward KL + LDR-L1
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.00032 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 100 --nsamples 1000 --steps 10000 --es-use-abs True --es-fwd-kl-weight 0.5 --es-detach-mean False
+        ```
+
+- $10000$ training samples
+    - forward KL
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ML --lr 0.00001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 1000 --nsamples 10000 --steps 10000
+        ```
+    - forward KL (path)
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator fastPathPQ --lr 0.0001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 1000 --nsamples 10000 --steps 10000
+        ```
+    - forward KL + LDR-L2
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.0001 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 1000 --nsamples 10000 --steps 10000 --es-use-abs False --es-fwd-kl-weight 0.1 --es-detach-mean False
+        ```
+    - forward KL + LDR-L1
+        ```
+        python mgm_train.py --mgm-scale 0.5 --gradient-estimator ES --lr 0.00032 --dim 2 --hidden 160 --n-coupling-layers 15 --n-blocks 1 --batch-size 1000 --nsamples 10000 --steps 10000 --es-use-abs True --es-fwd-kl-weight 0.3 --es-detach-mean False
+        ```
+
 #### Alanine dipeptide in Cartesian coordinates
 
 - $1 \cdot 10^5$ training samples
